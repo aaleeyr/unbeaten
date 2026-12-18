@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UNBEATEN</title>
+    
+    <style>
+    body {
+    background-color: #101014;
+    color: #ff3030;
+    font-size: 45px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+.menu {
+    margin-top: 40px;
+}
+
+button {
+    display: block;
+    width: 80%;
+    margin: 15px auto;
+    padding: 15px;
+    background-color: #ff3030;
+    color: white;
+    border: 2px solid #ff5555;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    box-shadow: 0 0 12px #ff3030;
+    letter-spacing: 2px;
+}
+button:active {
+    background-color: white;
+    color: red;
+    transform: scale(0.95);
+}
+
+</style>
+</head>
+<body>
+
+    <h1 class="logo">UNBEATEN</h1>
+    <p>DRAFT YOUR LEGACY.</p>
+    <div class="menu">
+    <button onclick="openPlay()">PLAY</button>
+    <button>TEAM</button>
+    <button>LEAGUE</button>
+    <button>SETTINGS</button>
+</div>
+<script>
+let coaches = [
+    {
+        name: "Coach A",
+        ovr: 92,
+        draft: 95,
+        strategy: 90,
+        specialty: "Draft Master",
+        salary: 50000
+    },
+    {
+        name: "Coach B",
+        ovr: 85,
+        draft: 82,
+        strategy: 94,
+        specialty: "Strategist",
+        salary: 25000
+    },
+    {
+        name: "Coach C",
+        ovr: 78,
+        draft: 88,
+        strategy: 76,
+        specialty: "Young Talent",
+        salary: 12000
+    }
+];
+
+let currentCoach = coaches[0];
+
+function openPlay() {
+    document.getElementById("play-menu").style.display = "block";
+}
+
+function closePlay() {
+    document.getElementById("play-menu").style.display = "none";
+}
+function selectLeague(league) {
+    document.getElementById("play-menu").innerHTML =
+        "<h2>" + league + "</h2>" +
+        "<p>SELECT YOUR TEAM</p>" +
+        "<button onclick=\"showTeams()\">CONTINUE</button>" +
+        "<button onclick=\"closePlay()\">BACK</button>";
+        
+}
+function chooseTeam(team) {
+    document.getElementById("play-menu").innerHTML =
+        "<h2>UNBEATEN</h2>" +
+        "<h3>MANAGER DASHBOARD</h3>" +
+        "<h1>" + team + "</h1>" +
+        "<p>SEASON 1</p>" +
+        "<hr>" +
+        "<button onclick='showRoster(\"" + team + "\")'>TEAM ROSTER</button>" +
+        "<button onclick='showCoachMarket(\"" + team + "\")'>COACH MARKET</button>" +
+        "<button onclick='showSchedule(\"" + team + "\")'>MATCH SCHEDULE</button>" +
+        "<button onclick='showStandings(\"" + team + "\")'>LEAGUE STANDINGS</button>" +
+        "<button onclick='closePlay()'>BACK TO MENU</button>";
+}
+
+function showTeams() {
+    document.getElementById("play-menu").innerHTML =
+        "<h2>SELECT YOUR TEAM</h2>" +
+        "<button onclick=\"chooseTeam('EVOS')\">EVOS</button>" +
+        "<button onclick=\"chooseTeam('RRQ')\">RRQ</button>" +
+        "<button onclick=\"chooseTeam('ONIC')\">ONIC</button>" +
+        "<button onclick=\"chooseTeam('NAVI')\">NAVI</button>" +
+        "<button onclick=\"chooseTeam('GEEK FAM')\">GEEK FAM</button>" +
+        "<button onclick=\"chooseTeam('ALTER EGO')\">ALTER EGO</button>" +
+        "<button onclick='closePlay()'>BACK</button>";
+}
+
+function showRoster(team) {
+    document.getElementById("play-menu").innerHTML =
+        "<h2>" + team + " ROSTER</h2>" +
+        "<hr>" +
+        "<p>EXP LANE — Rendy | OVR 84</p>" +
+        "<p>JUNGLER — Albert | OVR 85</p>" +
+        "<p>MID LANE — SANZ | OVR 84?3</p>" +
+        "<p>GOLD LANE — Skylar | 84</p>" +
+        "<p>ROAMER — Idok | 83</p>" +
+        "<hr>" +
+        "<button onclick='editRoster(\"" + team + "\")'>EDIT ROSTER</button>" +
+             "<button onclick='chooseTeam(\"" + team + "\")'>BACK</button>";
+}
+
+function editRoster(team) {
+    document.getElementById("play-menu").innerHTML =
+        "<h2>EDIT ROSTER</h2>" +
+        "<p>SELECT PLAYER POSITION</p>" +
+        "<button onclick='showRoster(\"" + team + "\")'>EXP LANE</button>" +
+        "<button onclick='showRoster(\"" + team + "\")'>JUNGLER</button>" +
+        "<button onclick='showRoster(\"" + team + "\")'>MID LANE</button>" +
+        "<button onclick='showRoster(\"" + team + "\")'>GOLD LANE</button>" +
+        "<button onclick='showRoster(\"" + team + "\")'>ROAMER</button>" +
+        "<button onclick='showRoster(\"" + team + "\")'>BACK</button>";
+}
+
+function showStaff(team) {
+    document.getElementById("play-menu").innerHTML =
+        "<h2>STAFF MANAGEMENT</h2>" +
+        "<h3>" + team + "</h3>" +
+        "<hr>" +
+        "<p>HEAD COACH</p>" +
+        "<h3>" + currentCoach.name + "</h3>" +
+        "<p>OVR: " + currentCoach.ovr + "</p>" +
+        "<button onclick='showCoachMarket(\"" + team + "\")'>CHANGE COACH</button>" +
+        "<hr>" +
+        "<button onclick='chooseTeam(\"" + team + "\")'>BACK TO DASHBOARD</button>";
+}
+
+function editStaff(team, role) {
+    let options = [];
+
+    if (role === "COACH") {
+        options = ["Coach A", "Coach B", "Coach C"];
+    } else {
+        options = ["Analyst A", "Analyst B", "Analyst C"];
+    }
+
+    let html =
+        "<h2>SELECT " + role + "</h2>";
+
+    options.forEach(function(name) {
+        html +=
+            "<button onclick='selectStaff(\"" +
+            team + "\", \"" + role + "\", \"" +
+            name + "\")'>" + name + "</button>";
+    });
+
+    html +=
+        "<button onclick='showStaff(\"" + team + "\")'>BACK</button>";
+
+    document.getElementById("play-menu").innerHTML = html;
+}
+
+let teamStaff = {
+    coach: "Coach 1",
+    analyst: "Analyst 1"
+};
+
+function selectStaff(team, role, name) {
+    if (role === "COACH") {
+        teamStaff.coach = name;
+    } else {
+        teamStaff.analyst = name;
+    }
+
+    showStaff(team);
+}
+
+function showCoachMarket(team) {
+    let html = "<h2>COACH MARKET</h2>";
+
+    coaches.forEach(function(coach, index) {
+        html +=
+            "<div>" +
+            "<h3>" + coach.name + "</h3>" +
+            "<p>OVR: " + coach.ovr + "</p>" +
+            "<p>DRAFT: " + coach.draft + "</p>" +
+            "<p>STRATEGY: " + coach.strategy + "</p>" +
+            "<p>SALARY: $" + coach.salary + "/month</p>" +
+            "<button onclick='hireCoach(" + index + ", \"" + team + "\")'>HIRE COACH</button>" +
+            "</div><hr>";
+    });
+
+    html +=
+        "<button onclick='showStaff(\"" + team + "\")'>BACK</button>";
+
+    document.getElementById("play-menu").innerHTML = html;
+}
+
+function hireCoach(index, team) {
+    currentCoach = coaches[index];
+
+    document.getElementById("play-menu").innerHTML =
+        "<h2>COACH HIRED!</h2>" +
+        "<h1>" + currentCoach.name + "</h1>" +
+        "<p>OVR: " + currentCoach.ovr + "</p>" +
+        "<p>DRAFT: " + currentCoach.draft + "</p>" +
+        "<p>STRATEGY: " + currentCoach.strategy + "</p>" +
+        "<p>SALARY: $" + currentCoach.salary + "/month</p>" +
+        "<button onclick='showStaff(\"" + team + "\")'>BACK TO STAFF</button>" +
+        "<button onclick='chooseTeam(\"" + team + "\")'>DASHBOARD</button>";
+}
+
+</script>
+
+
+
+<div id="play-menu" style="display: none;">
+    <button onclick="closePlay()">BACK</button>
+    <h2>CHOOSE YOUR TEAM</h2>
+    <p>Build your legacy.</p>
+    <button onclick="selectLeague('MPL ID')">MPL INDONESIA</button>
+<button onclick="selectLeague('MPL PH')">MPL PHILIPPINES</button>
+<button onclick="selectLeague('MPL MY')">MPL MALAYSIA</button>
+
+</div>
+
+</html>
